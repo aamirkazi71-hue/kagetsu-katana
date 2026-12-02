@@ -7,13 +7,14 @@ import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { rig, useUI, type Variant } from '../store';
 import { EXPLODE, EXPLODE_ORDER } from '../data/parts';
 
-export const MODEL_URL = { high: '/models/katana_high.glb', low: '/models/katana_low.glb' } as const;
+const BASE = import.meta.env.BASE_URL;
+export const MODEL_URL = { high: `${BASE}models/katana_high.glb`, low: `${BASE}models/katana_low.glb` } as const;
 /** Shift so the sword's centre (kashira end to kissaki) sits on the origin. */
 export const SWORD_OFFSET = -0.24;
 
 let ktx2: KTX2Loader | null = null;
 export function getKTX2(gl: THREE.WebGLRenderer) {
-  if (!ktx2) ktx2 = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl);
+  if (!ktx2) ktx2 = new KTX2Loader().setTranscoderPath(`${BASE}basis/`).detectSupport(gl);
   return ktx2;
 }
 

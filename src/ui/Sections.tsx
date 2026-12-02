@@ -365,7 +365,7 @@ export function Plates() {
             >
               <div className="overflow-hidden bg-black">
                 <img
-                  src={`/plates/${f}.jpg`}
+                  src={`${import.meta.env.BASE_URL}plates/${f}.jpg`}
                   alt={cap}
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover transition-transform duration-[1600ms] ease-[var(--ease-silk)] group-hover:scale-[1.04]"
