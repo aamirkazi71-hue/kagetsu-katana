@@ -31,6 +31,7 @@ type UI = {
   variant: Variant;
   quality: Quality;
   highReady: boolean; // detail LOD downloaded, textures uploaded
+  loaderDone: boolean; // the drawn-katana loading screen has dissolved
   section: string;
 };
 
@@ -43,6 +44,7 @@ let ui: UI = {
   variant: 'yoru',
   quality: 'high',
   highReady: false,
+  loaderDone: false,
   section: 'hero',
 };
 const listeners = new Set<() => void>();

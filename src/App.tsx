@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { detectQuality, setUI, useUI } from './store';
 import { buildStory, initLenis, lenis, playIntro } from './scroll';
-import { Loader, Nav, PartPanel, ScrollCue } from './ui/Chrome';
+import { Nav, PartPanel, ScrollCue } from './ui/Chrome';
+import { KatanaLoader } from './ui/KatanaLoader';
 import { Anatomy, Blade, Collection, Craft, Exploded, Hamon, Hero, Kissaki, Koshirae, Plates, Saya } from './ui/Sections';
 
 const Experience = lazy(() => import('./three/Experience'));
@@ -10,6 +11,7 @@ export default function App() {
   const loaded = useUI((s) => s.loaded);
   const highReady = useUI((s) => s.highReady);
   const quality = useUI((s) => s.quality);
+  const loaderDone = useUI((s) => s.loaderDone);
   const started = useRef(false);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export default function App() {
     if (loaded && !loadedAt.current) loadedAt.current = performance.now();
   }, [loaded]);
   useEffect(() => {
-    if (!loaded || started.current) return;
+    if (!loaded || !loaderDone || started.current) return;
     const start = () => {
       if (started.current) return;
       started.current = true;
@@ -37,20 +39,20 @@ export default function App() {
       });
     };
     if (quality !== 'high' || highReady) {
-      const id = window.setTimeout(start, 350);
+      const id = window.setTimeout(start, 60);
       return () => window.clearTimeout(id);
     }
-    const wait = Math.max(350, 1500 - (performance.now() - loadedAt.current));
+    const wait = Math.max(60, 1500 - (performance.now() - loadedAt.current));
     const id = window.setTimeout(start, wait);
     return () => window.clearTimeout(id);
-  }, [loaded, highReady, quality]);
+  }, [loaded, loaderDone, highReady, quality]);
 
   return (
     <div className="grain">
       <Suspense fallback={null}>
         <Experience />
       </Suspense>
-      <Loader />
+      <KatanaLoader />
       <Nav />
       <ScrollCue />
       <PartPanel />

@@ -48,28 +48,6 @@ export function Nav() {
   );
 }
 
-export function Loader() {
-  const progress = useUI((s) => s.progress);
-  const loaded = useUI((s) => s.loaded);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (loaded && ref.current) {
-      gsap.to(ref.current, { opacity: 0, duration: 1.1, ease: 'power2.inOut', delay: 0.15, onComplete: () => ref.current && (ref.current.style.display = 'none') });
-    }
-  }, [loaded]);
-  return (
-    <div ref={ref} className="fixed inset-0 z-[70] grid place-items-center bg-ink" role="status" aria-live="polite">
-      <div className="flex flex-col items-center gap-8">
-        <span className="font-jp text-4xl text-bone/90">影月</span>
-        <div className="h-px w-56 overflow-hidden bg-bone/10">
-          <div className="h-full bg-gold transition-[width] duration-500 ease-out" style={{ width: `${Math.max(4, progress)}%` }} />
-        </div>
-        <span className="eyebrow tabular-nums">Tempering light · {progress}%</span>
-      </div>
-    </div>
-  );
-}
-
 export function PartPanel() {
   const selected = useUI((s) => s.selected);
   const explore = useUI((s) => s.explore);
